@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit de jontimarket - Vente de Fruits Frais</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #FF9800;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('.//mrara.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .fruit-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .fruit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .fruit-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #3d8b40;
+            border-color: #3d8b40;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+        
+        .cart-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .promo-banner {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-apple-alt me-2"></i>Fruit jonti Market
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fruits">Fruits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#promotions">Promotions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2 position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <button class="btn btn-primary">Connexion</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 mb-4">Des Fruits Frais Livrés Chez Vous</h1>
+            <p class="lead mb-4">Découvrez notre sélection de fruits de saison, cultivés avec soin et livrés rapidement.</p>
+            <a href="#fruits" class="btn btn-primary btn-lg">Acheter maintenant</a>
+        </div>
+    </section>
+
+    <!-- Promotions Banner -->
+    <section class="promo-banner">
+        <div class="container">
+            <h3>Promotion spéciale ! 20% de réduction sur tous les agrumes cette semaine</h3>
+        </div>
+    </section>
+
+    <!-- Fruits Section -->
+    <section id="fruits" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Nos Fruits</h2>
+            <div class="row" id="fruit-list">
+                <!-- Les fruits seront ajoutés dynamiquement par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="section-title">Notre Histoire</h2>
+                    <p>jontimarket est née de la passion pour les fruits frais et de qualité. Depuis 2010, nous travaillons directement avec des producteurs locaux pour vous offrir les meilleurs fruits de saison.</p>
+                    <p>Notre engagement : qualité, fraîcheur et respect de l'environnement.</p>
+                    <a href="#contact" class="btn btn-primary">En savoir plus</a>
+                </div>
+                <div class="col-md-6">
+                    <img src=".//jonti.jpg" class="img-fluid rounded" alt="Notre équipe">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>FruitMarket</h5>
+                    <p>Votre épicerie en ligne de fruits frais et de qualité.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Accueil</a></li>
+                        <li><a href="#fruits" class="text-white">Fruits</a></li>
+                        <li><a href="#promotions" class="text-white">Promotions</a></li>
+                        <li><a href="#about" class="text-white">À propos</a></li>
+                        <li><a href="#contact" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Rue des Fruits, 75000 Paris</p>
+                    <p><i class="fas fa-phone me-2"></i> 01 23 45 67 89</p>
+                    <p><i class="fas fa-envelope me-2"></i> contact@fruitmarket.fr</p>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <p class="text-center mb-0">&copy; 2023 FruitMarket. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Votre Panier</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items">
+                        <!-- Les articles du panier seront ajoutés ici -->
+                    </div>
+                    <div class="d-flex justify-content-between mt-3">
+                        <h5 class="cart-total">Total: <span id="cart-total">0.00</span> €</h5>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continuer mes achats</button>
+                    <button type="button" class="btn btn-primary">Passer la commande</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Données des fruits
+        const fruits = [
+            {
+                id: 1,
+                name: "Pommes Golden",
+                price: 2.50,
+                image: "./pome.jpg" ,
+                description: "Pommes juteuses et sucrées, parfaites pour les tartes et les salades."
+            },
+            {
+                id: 2,
+                name: "Bananes",
+                price: 1.80,
+                image: "./banan.jpg",
+                description: "Bananes mûres à point, idéales pour les smoothies ou en collation."
+            },
+            {
+                id: 3,
+                name: "avocat",
+                price: 3.20,
+                image: "./avocat.jpg",
+                description: "avocat juteuses et pleines de vitamine ."
+            },
+            {
+                id: 4,
+                name: "raisins",
+                price: 4.50,
+                image: "./3nab.jpg",
+                description: "Fraises sucrées et parfumées, cueillies à maturité."
+            },
+            {
+                id: 5,
+                name: "Raisins",
+                price: 3.80,
+                image: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                description: "Raisins noirs sans pépins, doux et juteux."
+            },
+            {
+                id: 6,
+                name: "Ananas",
+                price: 5.20,
+                image: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                description: "Ananas frais et sucré, parfait pour les desserts et les cocktails."
+            }
+        ];
+
+        // Panier
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+
+        // Fonction pour afficher les fruits
+        function displayFruits() {
+            const fruitList = document.getElementById('fruit-list');
+            fruitList.innerHTML = '';
+
+            fruits.forEach(fruit => {
+                const fruitCard = `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card fruit-card">
+                            <img src="${fruit.image}" class="card-img-top fruit-img" alt="${fruit.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${fruit.name}</h5>
+                                <p class="card-text">${fruit.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price">${fruit.price.toFixed(2)} €</span>
+                                    <button class="btn btn-primary add-to-cart" data-id="${fruit.id}">
+                                        <i class="fas fa-cart-plus me-1"></i> Ajouter
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                fruitList.innerHTML += fruitCard;
+            });
+
+            // Ajouter les événements aux boutons d'ajout au panier
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const fruitId = parseInt(this.getAttribute('data-id'));
+                    addToCart(fruitId);
+                });
+            });
+        }
+
+        // Fonction pour ajouter un fruit au panier
+        function addToCart(fruitId) {
+            const fruit = fruits.find(f => f.id === fruitId);
+            if (fruit) {
+                const existingItem = cart.find(item => item.id === fruitId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: fruit.id,
+                        name: fruit.name,
+                        price: fruit.price,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                
+                // Afficher une notification
+                showNotification(`${fruit.name} ajouté au panier!`);
+            }
+        }
+
+        // Fonction pour mettre à jour le panier
+        function updateCart() {
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            // Mettre à jour le badge du panier
+            document.querySelector('.cart-badge').textContent = cartCount;
+            
+            // Mettre à jour l'affichage du panier
+            updateCartDisplay();
+        }
+
+        // Fonction pour mettre à jour l'affichage du panier
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center">Votre panier est vide</p>';
+            } else {
+                cart.forEach(item => {
+                    const cartItem = `
+                        <div class="cart-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6>${item.name}</h6>
+                                <small>${item.price.toFixed(2)} € x ${item.quantity}</small>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="me-3">${(item.price * item.quantity).toFixed(2)} €</span>
+                                <button class="btn btn-sm btn-outline-danger remove-from-cart" data-id="${item.id}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.innerHTML += cartItem;
+                });
+                
+                // Ajouter les événements aux boutons de suppression
+                document.querySelectorAll('.remove-from-cart').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const fruitId = parseInt(this.getAttribute('data-id'));
+                        removeFromCart(fruitId);
+                    });
+                });
+            }
+            
+            cartTotalElement.textContent = cartTotal.toFixed(2);
+        }
+
+        // Fonction pour retirer un article du panier
+        function removeFromCart(fruitId) {
+            cart = cart.filter(item => item.id !== fruitId);
+            updateCart();
+        }
+
+        // Fonction pour afficher une notification
+        function showNotification(message) {
+            // Créer l'élément de notification
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success position-fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '1050';
+            notification.textContent = message;
+            
+            // Ajouter la notification au body
+            document.body.appendChild(notification);
+            
+            // Supprimer la notification après 3 secondes
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialiser l'application
+        document.addEventListener('DOMContentLoaded', function() {
+            displayFruits();
+            updateCart();
+        });
+    </script>
+</body>
+</html>
+
